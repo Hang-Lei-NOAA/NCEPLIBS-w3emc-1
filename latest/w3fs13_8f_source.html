@@ -67,32 +67,44 @@ $(function(){initNavTree('w3fs13_8f_source.html','',''); });
 <a href="w3fs13_8f.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">C&gt; @file</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">C&gt; @brief Year, month, and day to day of year.</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">C&gt; @author Ralph Jones @date 1985-08-31</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">C&gt; 0converts year, month and day to day of year.</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">C&gt;</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">C&gt; @param[in] IYR Year of century, 00-99 or year of era, 1901-2099</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">C&gt; @param[in] IMO Month of year, 1-12</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">C&gt; @param[in] IDA Day of month, 1-31</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">C&gt; @param[out] JDY Day of year, 1-366</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">C&gt;</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment">C&gt; @note This procedure is valid only from the years 1901-2099 inclusive.</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">C&gt;</span></div>
-<div class="foldopen" id="foldopen00014" data-start="" data-end="">
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="w3fs13_8f.html#afce9c885afc9ee59a125a8db9ac5eee4">   14</a></span>      <span class="keyword">SUBROUTINE </span><a class="code hl_function" href="w3fs13_8f.html#afce9c885afc9ee59a125a8db9ac5eee4">w3fs13</a>(IYR,IMO,IDA,JDY)</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment">C</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>       <span class="keywordtype">INTEGER</span> JTABLE(24)</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">C</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>       <span class="keyword">DATA</span>  jtable/0,0,31,31,60,59,91,90,121,120,152,151,</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>     &amp;  182,181,213,212,244,243,274,273,305,304,335,334/</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment">C</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>       iset = 0</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>       <span class="keywordflow">IF</span> (iand(iyr,3).EQ.0) iset = 1</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>       i    = imo * 2 - iset</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>       jdy  = jtable(i) + ida</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>       <span class="keywordflow">RETURN</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">C&gt;         Hang Lei rewrite to meet new standard @date 2026-12-30</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">C&gt; 0converts year, month and day to day of year.</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">C&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">C&gt; @param[in] IYR Year of century, 00-99 or year of era, 1901-2099</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">C&gt; @param[in] IMO Month of year, 1-12</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">C&gt; @param[in] IDA Day of month, 1-31</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">C&gt; @param[out] JDY Day of year, 1-366</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment">C&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">C&gt; @note This procedure is valid only from the years 1901-2099 inclusive.</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">C&gt;</span></div>
+<div class="foldopen" id="foldopen00015" data-start="" data-end="">
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="w3fs13_8f.html#afce9c885afc9ee59a125a8db9ac5eee4">   15</a></span>      <span class="keyword">SUBROUTINE </span><a class="code hl_function" href="w3fs13_8f.html#afce9c885afc9ee59a125a8db9ac5eee4">w3fs13</a>(IYR, IMO, IDA, JDY)</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>  <span class="keywordtype">IMPLICIT NONE</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>  <span class="keywordtype">INTEGER</span>, <span class="keywordtype">INTENT(IN)</span>  :: IYR, IMO, IDA</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>  <span class="keywordtype">INTEGER</span>, <span class="keywordtype">INTENT(OUT)</span> :: JDY</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>  <span class="keywordtype">INTEGER</span> :: ISET, I</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>  <span class="keywordtype">INTEGER</span>, <span class="keywordtype">PARAMETER</span> :: JTABLE(24) = [ &amp;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>       0,   0,  31,  31,  60,  59,  91,  90, 121, 120, 152, 151, &amp;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>     182, 181, 213, 212, 244, 243, 274, 273, 305, 304, 335, 334 ]</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>  <span class="keywordflow">IF</span> (imo &lt; 1 .OR. imo &gt; 12) <span class="keywordflow">THEN</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    jdy = -1 <span class="comment">! Error flag</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keywordflow">RETURN</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="keywordflow">  END IF</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>  <span class="comment">! Full Gregorian leap year rule (safe for 4-digit years)</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  <span class="keywordflow">IF</span> ((mod(iyr, 4) == 0 .AND. mod(iyr, 100) /= 0) .OR. (mod(iyr, 400) ==<span class="comment"> 0)) </span><span class="keywordflow">THEN</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    iset = 1</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>  <span class="keywordflow">ELSE</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    iset = 0</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="keywordflow">  END IF</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>  i = imo * 2 - iset</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>  jdy = jtable(i) + ida</div>
 </div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>      <span class="keyword">END</span></div>
-<div class="ttc" id="aw3fs13_8f_html_afce9c885afc9ee59a125a8db9ac5eee4"><div class="ttname"><a href="w3fs13_8f.html#afce9c885afc9ee59a125a8db9ac5eee4">w3fs13</a></div><div class="ttdeci">subroutine w3fs13(iyr, imo, ida, jdy)</div><div class="ttdoc">0converts year, month and day to day of year.</div><div class="ttdef"><b>Definition</b> <a href="#l00014">w3fs13.f:15</a></div></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="keyword">END SUBROUTINE </span><a class="code hl_function" href="w3fs13_8f.html#afce9c885afc9ee59a125a8db9ac5eee4">w3fs13</a></div>
+<div class="ttc" id="aw3fs13_8f_html_afce9c885afc9ee59a125a8db9ac5eee4"><div class="ttname"><a href="w3fs13_8f.html#afce9c885afc9ee59a125a8db9ac5eee4">w3fs13</a></div><div class="ttdeci">subroutine w3fs13(iyr, imo, ida, jdy)</div><div class="ttdoc">0converts year, month and day to day of year.</div><div class="ttdef"><b>Definition</b> <a href="#l00015">w3fs13.f:16</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
